@@ -1200,7 +1200,7 @@ function load(){
 function persist(){ if (storageOK) { try { store.setItem(KEY, JSON.stringify(mem)); } catch(e) { storageOK = false; showStorageNote(); } } }
 function $(sel, root){ return (root||document).querySelector(sel); }
 function $$(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
-function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&amp;quot;'}[c]; }); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&' + 'quot;'}[c]; }); }
 function lines(meta){ return String(meta || '').split('·').map(function(x){ return x.trim(); }).filter(Boolean); }
 function nodot(x){ return lines(x).join(', '); }
 function cap(x){ return x.charAt(0).toUpperCase() + x.slice(1); }
