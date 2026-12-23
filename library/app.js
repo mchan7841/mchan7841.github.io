@@ -49,12 +49,9 @@
   function paintCover(el, book) {
     el.style.backgroundImage = "";
     el.replaceChildren();
+    el.classList.toggle("monke", !book.cover);
     if (book.cover) {
       el.style.backgroundImage = `url("${book.cover}")`;
-    } else {
-      const span = document.createElement("span");
-      span.textContent = book.title;
-      el.append(span);
     }
   }
 
