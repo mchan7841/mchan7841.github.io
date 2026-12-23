@@ -1,1 +1,1 @@
-A & B < C > D " E &#215; F & G
+&amp; &lt; &gt; " &amp;quot; &amp;amp;quot;
