@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --paper: #f6efe6;
-  --paper-2: #efe4d6;
-  --ink: #2b211b;
-  --muted: #7a6a5d;
-  --rule: #e2d4c3;
-  --accent: #9a4f3a;
-  --accent-ink: #fff8f2;
+  --paper: #f4f1e8;
+  --paper-2: #e8e6d9;
+  --ink: #24302a;
+  --muted: #626d63;
+  --rule: #d8d9cb;
+  --accent: #4f6b55;
+  --accent-ink: #fbf9f1;
   --error: #a3332a;
   --radius: 18px;
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -27,7 +27,8 @@ h1 { font-weight: 500; letter-spacing: -0.01em; margin: 0; }
 .lock-mark { width: 112px; height: 112px; margin: 0 auto 4px; display: block; }
 .lock-card h1 { font-size: 2rem; margin-bottom: 8px; }
 .lock-card label { color: var(--muted); font-size: 0.95rem; }
-.lock-card input { font-size: 1.1rem; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rule); background: #fffaf4; color: var(--ink); text-align: center; }
+.lock-card input { font-size: 1.1rem; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rule); background: #fbfaf4; color: var(--ink); text-align: center; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lock-card input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .lock-card button[type=submit] { margin-top: 6px; padding: 12px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 1.05rem; }
 .lock-card button[disabled] { opacity: 0.6; }
@@ -39,7 +40,11 @@ h1 { font-weight: 500; letter-spacing: -0.01em; margin: 0; }
 .empty { color: var(--muted); font-size: 1.1rem; padding: 40px 0; text-align: center; }
 .books { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 16px; }
 .books button { width: 100%; background: none; border: 0; padding: 0; text-align: left; color: inherit; display: grid; gap: 8px; }
-.cover { aspect-ratio: 2 / 3; border-radius: 6px 12px 12px 6px; background: linear-gradient(135deg, #d98b6f, #9a4f3a); box-shadow: inset 6px 0 0 rgba(0,0,0,0.12), 0 8px 20px rgba(80,40,20,0.15); background-size: cover; background-position: center; display: grid; place-items: end start; padding: 12px; color: #fff6ee; }
+.cover { position: relative; container-type: inline-size; aspect-ratio: 2 / 3; border-radius: 3px 9px 9px 3px; overflow: hidden; background-color: #4f6b55; background-image: linear-gradient(155deg, #55735b 0%, #49644f 60%, #3f5844 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), 0 10px 22px rgba(36,48,42,0.20), 0 2px 4px rgba(36,48,42,0.12); background-size: cover; background-position: center; display: grid; place-items: center; padding: 14% 11% 14% 17%; color: #f6f1e3; text-align: center; }
+.cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8%; background: linear-gradient(90deg, rgba(0,0,0,0.22), rgba(0,0,0,0.10) 55%, rgba(255,255,255,0.10) 80%, rgba(255,255,255,0.02)); pointer-events: none; }
+.cover::after { content: ""; position: absolute; inset: 7% 7% 7% 13%; border: 1px solid rgba(246,241,227,0.38); border-radius: 2px; pointer-events: none; }
+.cover-title { position: relative; font-size: clamp(0.8rem, 11.5cqi, 1.35rem); line-height: 1.22; letter-spacing: 0.01em; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
+.cover.monke::before, .cover.monke::after { display: none; }
 .cover span { font-size: 1rem; line-height: 1.2; }
 .book-title { font-size: 1.05rem; }
 .book-meta { font-size: 0.85rem; color: var(--muted); }
@@ -52,7 +57,7 @@ h1 { font-weight: 500; letter-spacing: -0.01em; margin: 0; }
 .chapters .n { color: var(--muted); font-variant-numeric: tabular-nums; }
 .chapters .d { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 
-.player { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,250,244,0.96); border-top: 1px solid var(--rule); padding: 10px 16px calc(env(safe-area-inset-bottom) + 10px); backdrop-filter: blur(8px); }
+.player { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(251,250,244,0.96); border-top: 1px solid var(--rule); padding: 10px 16px calc(env(safe-area-inset-bottom) + 10px); backdrop-filter: blur(8px); }
 .player-now { max-width: 720px; margin: 0 auto; display: flex; gap: 8px; justify-content: center; font-size: 0.95rem; white-space: nowrap; overflow: hidden; }
 .player-now .muted::after { content: " ·"; }
 #seek { display: block; width: min(720px, 100%); margin: 6px auto 0; accent-color: var(--accent); }

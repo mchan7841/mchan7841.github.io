@@ -52,6 +52,12 @@
     el.classList.toggle("monke", !book.cover && book.id === "once-upon-a-monke");
     if (book.cover) {
       el.style.backgroundImage = `url("${book.cover}")`;
+    } else if (book.id !== "once-upon-a-monke") {
+      const title = document.createElement("span");
+      title.className = "cover-title";
+      title.lang = "en";
+      title.textContent = book.title;
+      el.append(title);
     }
   }
 
