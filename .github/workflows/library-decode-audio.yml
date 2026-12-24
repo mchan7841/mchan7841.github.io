@@ -28,7 +28,8 @@ jobs:
             rm -f "$base" "$base".part*
           done
           ls -la
-          if ls *.b64* >/dev/null 2>&1; then echo "leftover transport files"; exit 1; fi
+          if [ -n "$(find . -name '*.b64*' -print -quit)" ]; then echo "leftover transport files"; exit 1; fi
+          n=$(ls *.bin | wc -l); echo "bin count $n"; [ "$n" = 23 ]
       - name: Commit decoded binaries
         run: |
           git config user.name "github-actions[bot]"
