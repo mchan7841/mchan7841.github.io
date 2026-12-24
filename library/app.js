@@ -49,7 +49,7 @@
   function paintCover(el, book) {
     el.style.backgroundImage = "";
     el.replaceChildren();
-    el.classList.toggle("monke", !book.cover);
+    el.classList.toggle("monke", !book.cover && book.id === "once-upon-a-monke");
     if (book.cover) {
       el.style.backgroundImage = `url("${book.cover}")`;
     }
